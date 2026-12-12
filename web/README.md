@@ -35,6 +35,16 @@ npm run preview   # serve dist/ locally
    - Output directory: `dist`
 3. Every push to `main` deploys to production. Pushes to other branches get preview URLs.
 
+### Lockfile and the CVS mirror
+
+Locally, npm uses the CVS JFrog mirror, and it records that mirror's URL in `package-lock.json` for new packages. Vercel can't reach JFrog, so the install fails with a 403. After adding or upgrading any dependency, run:
+
+```
+npm run lockfile:public
+```
+
+This rewrites the lockfile URLs to `registry.npmjs.org`. Local installs keep using JFrog, because npm substitutes your configured registry. Commit the lockfile after running it.
+
 ## Add to Home Screen (iPhone)
 
 Open the production URL in Safari, tap Share, then **Add to Home Screen**. The app opens full-screen with its own icon. No Apple Developer membership is needed.

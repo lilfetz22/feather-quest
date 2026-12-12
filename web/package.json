@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lockfile:public": "node scripts/public-lockfile.mjs"
   },
   "dependencies": {
     "phaser": "^4.2.1"
